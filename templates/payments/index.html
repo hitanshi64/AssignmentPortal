@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Payments | AssignmentPortal{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Payment Management</h2>
+            <p>Dedicated payments module prepared for future payment gateway integration.</p>
+        </div>
+
+        <div class="card" style="max-width: 760px; margin: 0 auto; text-align: center;">
+            <div class="card-icon" style="margin: 0 auto 1rem;">PM</div>
+            <h3>Payment Gateway Integration Planned</h3>
+            <p style="margin-bottom: 1.5rem;">
+                In upcoming phases, this module will support secure checkout, transaction records, and invoice generation.
+            </p>
+            <a href="{% url 'content:home' %}" class="btn btn-outline">Return Home</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

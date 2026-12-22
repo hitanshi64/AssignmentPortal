@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block title %}AssignmentPortal | Professional Academic &amp; Assignment Help{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-grid">
+        <div>
+            <span class="hero-pill">Trusted Online Assignment Portal</span>
+            <h1>Academic Excellence, Delivered On Time.</h1>
+            <p>
+                Submit your assignment requirements, collaborate with subject-matter specialists, and track every milestone from draft to final submission in one secure portal.
+            </p>
+            <div class="hero-cta">
+                <a href="{% url 'customer:register' %}" class="btn btn-light">Get Started Free</a>
+                <a href="{% url 'content:services' %}" class="btn btn-outline" style="color: #fff; border-color: rgba(255,255,255,0.35);">Explore Services</a>
+            </div>
+        </div>
+
+        <div class="hero-card">
+            <h3 style="margin-bottom: 1.25rem; font-size: 1.15rem;">Why Students Choose Us</h3>
+            <ul class="hero-stat-list">
+                <li class="hero-stat-item">
+                    <span>On-Time Delivery</span>
+                    <span class="hero-stat-value">99.2%</span>
+                </li>
+                <li class="hero-stat-item">
+                    <span>Originality &amp; Quality</span>
+                    <span class="hero-stat-value">100%</span>
+                </li>
+                <li class="hero-stat-item">
+                    <span>Subject Experts</span>
+                    <span class="hero-stat-value">250+</span>
+                </li>
+                <li class="hero-stat-item">
+                    <span>Support Availability</span>
+                    <span class="hero-stat-value">24/7</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Services Overview</h2>
+            <p>Comprehensive academic and technical assignment support tailored to your course guidelines and deadlines.</p>
+        </div>
+
+        <div class="grid-3">
+            <article class="card">
+                <div class="card-icon">01</div>
+                <h3>Essay &amp; Research Writing</h3>
+                <p>Well-researched, properly cited essays, literature reviews, and term papers structured to academic standards.</p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">02</div>
+                <h3>Programming &amp; Technical</h3>
+                <p>Clean, documented code and project reports across Python, Django, Java, Web Development, and Data Science.</p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">03</div>
+                <h3>Editing &amp; Proofreading</h3>
+                <p>Thorough grammar, formatting, and citation checks (APA, MLA, IEEE, Harvard) to polish your final submission.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <h2>How It Works</h2>
+            <p>Four straightforward steps from creating your account to downloading your completed assignment.</p>
+        </div>
+
+        <div class="grid-4">
+            <article class="card">
+                <span class="step-number">1</span>
+                <h3>Create Account</h3>
+                <p>Register quickly with your name, email, and contact number to access your personal portal.</p>
+            </article>
+
+            <article class="card">
+                <span class="step-number">2</span>
+                <h3>Submit Details</h3>
+                <p>Share your topic, word count, deadline, and reference files through the assignment orders module.</p>
+            </article>
+
+            <article class="card">
+                <span class="step-number">3</span>
+                <h3>Expert Processing</h3>
+                <p>Your assignment is matched with a qualified specialist and reviewed for quality and accuracy.</p>
+            </article>
+
+            <article class="card">
+                <span class="step-number">4</span>
+                <h3>Download &amp; Review</h3>
+                <p>Receive your completed work on schedule and request revisions whenever needed.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="cta-banner">
+            <h2>Ready to Submit Your Next Assignment?</h2>
+            <p>Create your free customer account today and experience organized, stress-free assignment management.</p>
+            <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                <a href="{% url 'customer:register' %}" class="btn btn-light">Create Free Account</a>
+                <a href="{% url 'contact:index' %}" class="btn btn-outline" style="color: #fff; border-color: rgba(255,255,255,0.45);">Contact Support</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

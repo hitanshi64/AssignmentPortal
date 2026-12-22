@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block title %}Web Admin Dashboard | AssignmentPortal{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="section-header">
+            <h2>Web Admin Dashboard</h2>
+            <p>Custom administrative portal (separate from Django's built-in admin) for managing platform operations.</p>
+        </div>
+
+        <div class="grid-3">
+            {% for module in modules %}
+                <article class="card">
+                    <div class="card-icon">{{ forloop.counter }}</div>
+                    <h3>{{ module.title }}</h3>
+                    <p>{{ module.description }}</p>
+                </article>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

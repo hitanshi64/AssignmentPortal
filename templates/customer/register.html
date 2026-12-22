@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Register | AssignmentPortal{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="auth-wrapper card">
+        <h2 style="margin-bottom: 0.4rem;">Create Customer Account</h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">
+            Register to manage your assignments and track order progress.
+        </p>
+
+        <form method="post" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="alert alert-error">{{ form.non_field_errors }}</div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                        <div class="form-error">{{ field.errors|striptags }}</div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
+                Create Account
+            </button>
+        </form>
+
+        <p style="margin-top: 1.25rem; text-align: center; font-size: 0.92rem; color: var(--text-muted);">
+            Already have an account? <a href="{% url 'customer:login' %}" style="color: var(--primary); font-weight: 600;">Login here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}My Account | AssignmentPortal{% endblock %}
+
+{% block content %}
+<section class="section">
+    <div class="container">
+        <div class="card" style="max-width: 680px; margin: 0 auto;">
+            <h2 style="margin-bottom: 0.5rem;">Customer Account Profile</h2>
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+                Your registered account details.
+            </p>
+
+            <div style="display: grid; gap: 1rem; border-top: 1px solid var(--border-color); padding-top: 1.25rem;">
+                <div>
+                    <strong>Full Name:</strong>
+                    <span>{{ profile.full_name|default:user.get_full_name|default:user.username }}</span>
+                </div>
+                <div>
+                    <strong>Email:</strong>
+                    <span>{{ user.email }}</span>
+                </div>
+                <div>
+                    <strong>Contact Number:</strong>
+                    <span>{{ profile.contact_number|default:"Not provided" }}</span>
+                </div>
+            </div>
+
+            <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="{% url 'orders:index' %}" class="btn btn-primary">Go to Orders</a>
+                <a href="{% url 'content:home' %}" class="btn btn-outline">Back to Home</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
