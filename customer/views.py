@@ -1,3 +1,4 @@
+from django.utils.http import url_has_allowed_host_and_scheme
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
@@ -40,7 +41,12 @@ def login_view(request):
                 login(request, user)
                 messages.success(request, 'Logged in successfully.')
                 next_url = request.GET.get('next')
-                return redirect(next_url or 'customer:profile')
+                if next_url and url_has_allowed_host_and_scheme(next_url,
+                                                                allowed_hosts={request.get_host()},
+                                                                require_https=request.is_secure(),
+                                                                ):
+                        return redirect(next_url)
+                return redirect('customer:profile')
             messages.error(request, 'Invalid email or password.')
     else:
         form = CustomerLoginForm()
