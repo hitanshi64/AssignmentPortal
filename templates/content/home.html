@@ -1,263 +1,365 @@
 {% extends 'base.html' %}
-{% load static %}
 
-{% block title %}AssignmentPortal | Online Assignment &amp; Academic Support{% endblock %}
+{% block title %}AssignmentPortal | Modern Academic &amp; Assignment Workflow{% endblock %}
 
 {% block content %}
-<!-- 1. Hero Banner -->
-<section class="hero">
-    <div class="container hero-grid">
-        <div class="hero-content">
-            <span class="hero-pill">Structured Online Assignment Support</span>
-            <h1>Reliable Assignment &amp; Project Support, Organized in One Portal.</h1>
-            <p>
-                AssignmentPortal helps students and learners submit coursework, request technical or research assistance, and track every order from submission to completion.
-            </p>
-            <div class="hero-cta">
-                <a href="{% url 'orders:index' %}" class="btn btn-teal">Submit Your Assignment</a>
-                <a href="{% url 'customer:register' %}" class="btn btn-light-outline">Get Started</a>
-            </div>
-            <div class="hero-account-note">
-                <span>Already have an account?</span>
-                <a href="{% url 'customer:login' %}">Login here</a>
-            </div>
-        </div>
-
-        <div class="hero-visual">
-            <img src="{% static 'images/hero-illustration.svg' %}" alt="AssignmentPortal digital workspace illustration" class="hero-illustration">
-        </div>
-    </div>
-</section>
-
-<!-- 2. Introduction Section -->
-<section class="section intro-section">
+<!-- 1. Centered SaaS Hero + Live Workspace Preview Frame -->
+<section class="saas-hero">
     <div class="container">
-        <div class="intro-grid">
-            <div>
-                <span class="section-tag">Welcome to AssignmentPortal</span>
-                <h2>A Clear, Dependable Workflow for Your Academic Requests</h2>
+        <div class="hero-center">
+            <div class="hero-eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                <span>AssignmentPortal Workspace &bull; Organized Academic Support</span>
             </div>
-            <div class="intro-text">
-                <p>
-                    AssignmentPortal is an online assignment and academic support platform designed to simplify how you request help and manage your submissions. Instead of scattered messages and lost files, everything lives inside one structured portal.
-                </p>
-                <p>
-                    Create a secure customer account, choose the service you need, upload your assignment brief and deadlines, and follow your request step by step through completion.
-                </p>
+            <h1>Academic workflows, <span>engineered for clarity.</span></h1>
+            <p class="hero-subtitle">
+                Submit assignment briefs, coordinate technical or research support, and monitor every milestone inside one clean, structured portal.
+            </p>
+            <div class="hero-cta-group">
+                <a href="{% url 'orders:index' %}" class="btn btn-teal btn-lg">Submit Your Assignment &rarr;</a>
+                <a href="{% url 'customer:register' %}" class="btn btn-outline btn-lg">Create Free Account</a>
+            </div>
+            <p class="hero-subnote">
+                Already registered? <a href="{% url 'customer:login' %}">Sign in to your workspace</a>
+            </p>
+        </div>
+
+        <!-- Interactive SaaS Product Preview -->
+        <div class="product-frame" aria-label="AssignmentPortal Workspace Preview">
+            <div class="product-frame-bar">
+                <div class="window-dots" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </div>
+                <div class="window-url">assignmentportal.app / customer / workspace</div>
+                <span class="badge badge-teal">Portal Preview</span>
+            </div>
+
+            <div class="product-frame-body">
+                <div class="mock-sidebar">
+                    <div class="mock-nav-item active"><span>Dashboard</span><span>&bull;</span></div>
+                    <div class="mock-nav-item"><span>Assignment Orders</span></div>
+                    <div class="mock-nav-item"><span>Services Catalog</span></div>
+                    <div class="mock-nav-item"><span>Payments &amp; Invoices</span></div>
+                    <div class="mock-nav-item"><span>Support Enquiries</span></div>
+                </div>
+
+                <div class="mock-workspace">
+                    <div class="mock-workspace-top">
+                        <strong>Customer Workspace Overview</strong>
+                        <span class="badge badge-navy">Structured Tracking</span>
+                    </div>
+
+                    <div class="mock-metrics">
+                        <div class="mock-metric-card">
+                            <small>Account Security</small>
+                            <strong>Protected</strong>
+                        </div>
+                        <div class="mock-metric-card">
+                            <small>Order Workflow</small>
+                            <strong>4-Step Flow</strong>
+                        </div>
+                        <div class="mock-metric-card">
+                            <small>Support Access</small>
+                            <strong>Dedicated</strong>
+                        </div>
+                    </div>
+
+                    <div class="mock-list">
+                        <div class="mock-row">
+                            <span><strong>01.</strong> Register or sign in to your customer account</span>
+                            <span class="badge badge-success">Ready</span>
+                        </div>
+                        <div class="mock-row">
+                            <span><strong>02.</strong> Select Assignment, Project, Research, or Coding support</span>
+                            <span class="badge badge-teal">6 Services</span>
+                        </div>
+                        <div class="mock-row">
+                            <span><strong>03.</strong> Submit brief &amp; track progress in one dashboard</span>
+                            <span class="badge badge-navy">Organized</span>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- 3. Services Highlights -->
-<section class="section section-alt" id="services">
+<!-- 2. Introduction Split Section -->
+<section class="section section-white">
+    <div class="container">
+        <div class="intro-split">
+            <div>
+                <span class="section-kicker">Platform Overview</span>
+                <h2>Replace scattered messages with one structured portal.</h2>
+                <p>
+                    AssignmentPortal brings customer accounts, assignment submissions, pricing clarity, and support communication together in a single, easy-to-use web platform.
+                </p>
+                <p>
+                    Whether you need coursework structuring, programming assistance, or technical documentation, every request stays organized from day one.
+                </p>
+            </div>
+
+            <div class="intro-checklist">
+                <div class="intro-check-card">
+                    <div class="check-icon-box" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 0.98rem; margin-bottom: 0.15rem;">Centralized Submissions</h3>
+                        <p style="font-size: 0.86rem; margin: 0;">Keep topic briefs, guidelines, and deadlines in one dedicated order workspace.</p>
+                    </div>
+                </div>
+
+                <div class="intro-check-card">
+                    <div class="check-icon-box" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 0.98rem; margin-bottom: 0.15rem;">Protected Customer Accounts</h3>
+                        <p style="font-size: 0.86rem; margin: 0;">Built on Django authentication with secure password hashing and session protection.</p>
+                    </div>
+                </div>
+
+                <div class="intro-check-card">
+                    <div class="check-icon-box" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 0.98rem; margin-bottom: 0.15rem;">Clear Milestone Visibility</h3>
+                        <p style="font-size: 0.86rem; margin: 0;">Follow your assignment request cleanly without losing track of updates.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 3. Services Bento Grid -->
+<section class="section" id="services">
     <div class="container">
         <div class="section-header">
-            <span class="section-tag">What We Offer</span>
-            <h2>Services Highlights</h2>
-            <p>Focused academic and technical support services tailored to your course guidelines and project scope.</p>
+            <span class="section-kicker">Services Highlights</span>
+            <h2>Focused Support Across Every Discipline</h2>
+            <p>Choose the exact type of academic or technical assistance your assignment requires.</p>
         </div>
 
         <div class="grid-3">
-            <article class="card service-card">
-                <div class="card-icon">AW</div>
+            <article class="card bento-card">
+                <div class="icon-pill" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                </div>
                 <h3>Assignment Writing Support</h3>
-                <p>Well-structured coursework, essays, and written reports aligned with your rubric and formatting guidelines.</p>
+                <p>Well-structured essays, coursework, and written reports aligned with your rubric and citation style.</p>
             </article>
 
-            <article class="card service-card">
-                <div class="card-icon">PA</div>
+            <article class="card bento-card">
+                <div class="icon-pill" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                </div>
                 <h3>Project Assistance</h3>
-                <p>End-to-end guidance for semester projects, capstone deliverables, prototypes, and structured presentations.</p>
+                <p>Structured guidance for semester projects, capstone deliverables, prototypes, and presentations.</p>
             </article>
 
-            <article class="card service-card">
-                <div class="card-icon">RS</div>
+            <article class="card bento-card">
+                <div class="icon-pill" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </div>
                 <h3>Research Support</h3>
-                <p>Assistance with literature reviews, source organization, citation formatting, and research structuring.</p>
+                <p>Assistance with literature reviews, source structuring, and APA, MLA, IEEE, or Harvard citations.</p>
             </article>
 
-            <article class="card service-card">
-                <div class="card-icon">PR</div>
+            <article class="card bento-card">
+                <div class="icon-pill" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                </div>
                 <h3>Programming Assistance</h3>
-                <p>Clean, well-commented code support across Python, Django, Java, JavaScript, SQL, and data structures.</p>
+                <p>Clean, documented code support across Python, Django, Java, JavaScript, SQL, and algorithms.</p>
             </article>
 
-            <article class="card service-card">
-                <div class="card-icon">DS</div>
+            <article class="card bento-card">
+                <div class="icon-pill" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                </div>
                 <h3>Documentation Support</h3>
-                <p>Clear technical documentation, system diagrams, project synopses, and formatted user manuals.</p>
+                <p>Clear technical documentation, UML diagrams, project synopses, and formatted user manuals.</p>
             </article>
 
-            <article class="card service-card">
-                <div class="card-icon">AG</div>
+            <article class="card bento-card">
+                <div class="icon-pill" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
                 <h3>Academic Guidance</h3>
-                <p>Concept explanations, outline reviews, and structured feedback to help you understand your subject matter.</p>
+                <p>Concept walkthroughs, outline reviews, and structured feedback to help you master your topic.</p>
             </article>
         </div>
     </div>
 </section>
 
-<!-- 4. Why Choose Us -->
-<section class="section">
+<!-- 4. How It Works Timeline -->
+<section class="section section-white" id="how-it-works">
     <div class="container">
         <div class="section-header">
-            <span class="section-tag">Platform Benefits</span>
-            <h2>Why Choose AssignmentPortal</h2>
-            <p>Built around clarity, security, and a smooth customer experience from start to finish.</p>
-        </div>
-
-        <div class="benefits-grid">
-            <article class="benefit-item card">
-                <div class="benefit-badge">01</div>
-                <h3>Easy Online Submission</h3>
-                <p>Submit your assignment brief, requirements, and deadline details in minutes through a clean online form.</p>
-            </article>
-
-            <article class="benefit-item card">
-                <div class="benefit-badge">02</div>
-                <h3>User-Friendly Platform</h3>
-                <p>Navigate effortlessly across services, pricing, and account pages on desktop, tablet, or mobile.</p>
-            </article>
-
-            <article class="benefit-item card">
-                <div class="benefit-badge">03</div>
-                <h3>Organized Assignment Tracking</h3>
-                <p>Keep every assignment request, update, and deliverable neatly organized in one central place.</p>
-            </article>
-
-            <article class="benefit-item card">
-                <div class="benefit-badge">04</div>
-                <h3>Secure Customer Accounts</h3>
-                <p>Your account credentials and personal details are protected using Django's built-in security standards.</p>
-            </article>
-
-            <article class="benefit-item card">
-                <div class="benefit-badge">05</div>
-                <h3>Dedicated Support</h3>
-                <p>Reach our support team whenever you have questions about your order, pricing, or submission details.</p>
-            </article>
-        </div>
-    </div>
-</section>
-
-<!-- 5. How It Works -->
-<section class="section section-alt" id="how-it-works">
-    <div class="container">
-        <div class="section-header">
-            <span class="section-tag">Simple Process</span>
+            <span class="section-kicker">Simple Process</span>
             <h2>How It Works</h2>
-            <p>Four clear steps to submit your assignment and follow its progress.</p>
+            <p>Four streamlined steps from account creation to tracking your completed request.</p>
         </div>
 
-        <div class="grid-4">
-            <article class="card step-card">
-                <span class="step-number">1</span>
+        <div class="timeline-grid">
+            <article class="timeline-step">
+                <span class="timeline-num">1</span>
                 <h3>Register or Login</h3>
-                <p>Create your customer account or sign in to access your personal assignment portal.</p>
+                <p>Create your customer account or sign in to access your personal dashboard.</p>
             </article>
 
-            <article class="card step-card">
-                <span class="step-number">2</span>
-                <h3>Select Your Required Service</h3>
-                <p>Choose the academic, programming, research, or documentation service that fits your task.</p>
+            <article class="timeline-step">
+                <span class="timeline-num">2</span>
+                <h3>Select Your Service</h3>
+                <p>Pick the writing, coding, research, or documentation service that matches your task.</p>
             </article>
 
-            <article class="card step-card">
-                <span class="step-number">3</span>
-                <h3>Submit Assignment Details</h3>
-                <p>Provide your topic, instructions, preferred format, and target deadline.</p>
+            <article class="timeline-step">
+                <span class="timeline-num">3</span>
+                <h3>Submit Details</h3>
+                <p>Share your assignment topic, instructions, preferred format, and deadline.</p>
             </article>
 
-            <article class="card step-card">
-                <span class="step-number">4</span>
+            <article class="timeline-step">
+                <span class="timeline-num">4</span>
                 <h3>Track Your Request</h3>
-                <p>Monitor your request status and stay updated throughout the review and delivery process.</p>
+                <p>Monitor status updates and deliverables in one organized workspace.</p>
             </article>
         </div>
 
-        <div class="section-cta-row">
+        <div style="margin-top: 2.5rem; display: flex; justify-content: center; gap: 0.85rem; flex-wrap: wrap;">
             <a href="{% url 'customer:register' %}" class="btn btn-primary">Create Customer Account</a>
             <a href="{% url 'customer:login' %}" class="btn btn-outline">Customer Login</a>
         </div>
     </div>
 </section>
 
-<!-- 6. Pricing CTA -->
+<!-- 5. Asymmetric Bento Benefits -->
 <section class="section">
     <div class="container">
-        <div class="pricing-cta-box">
-            <div class="pricing-cta-content">
-                <span class="section-tag section-tag-light">Transparent Pricing</span>
-                <h2>Clear Estimates Tailored to Your Assignment</h2>
-                <p>
-                    Every assignment is unique. Explore our pricing overview to see how rates are structured based on service type, scope, and timeline.
-                </p>
+        <div class="section-header">
+            <span class="section-kicker">Why Choose Us</span>
+            <h2>Built for Clarity, Speed &amp; Peace of Mind</h2>
+            <p>Every detail of the portal is designed around an organized customer experience.</p>
+        </div>
+
+        <div class="bento-benefits">
+            <div class="bento-featured">
+                <div>
+                    <span class="badge badge-teal" style="margin-bottom: 1rem;">Core Advantage</span>
+                    <h3>Organized Assignment Tracking</h3>
+                    <p>
+                        Keep every assignment request, deadline, and update neatly structured in one central workspace instead of digging through emails or chat threads.
+                    </p>
+                </div>
+                <div>
+                    <a href="{% url 'orders:index' %}" class="btn btn-teal btn-sm">Explore Orders Workspace &rarr;</a>
+                </div>
             </div>
-            <div class="pricing-cta-action">
-                <a href="{% url 'content:pricing' %}" class="btn btn-teal btn-lg">View Pricing</a>
+
+            <div class="bento-subgrid">
+                <article class="card">
+                    <h3>Easy Online Submission</h3>
+                    <p>Submit assignment requirements and deadlines in minutes with a clean, guided workflow.</p>
+                </article>
+                <article class="card">
+                    <h3>User-Friendly Platform</h3>
+                    <p>Responsive SaaS interface that works smoothly across desktop, tablet, and mobile.</p>
+                </article>
+                <article class="card">
+                    <h3>Secure Customer Accounts</h3>
+                    <p>Protected with Django authentication, CSRF safeguards, and hashed credentials.</p>
+                </article>
+                <article class="card">
+                    <h3>Dedicated Support</h3>
+                    <p>Reach our support team whenever you need help clarifying scope or submission details.</p>
+                </article>
             </div>
         </div>
     </div>
 </section>
 
-<!-- 7. FAQs Preview -->
-<section class="section section-alt" id="faqs">
+<!-- 6. Modern Pricing Preview -->
+<section class="section section-white">
     <div class="container">
-        <div class="section-header">
-            <span class="section-tag">Common Questions</span>
-            <h2>Frequently Asked Questions</h2>
-            <p>Quick answers about how AssignmentPortal works and how to get started.</p>
+        <div class="pricing-strip">
+            <div>
+                <span class="section-kicker">Pricing Preview</span>
+                <h2 style="font-size: 1.85rem; color: var(--navy-deep); margin-bottom: 0.6rem;">Transparent Estimates Tailored to Your Scope</h2>
+                <p style="color: var(--text-secondary);">
+                    Rates depend on service category, technical complexity, word count or deliverable size, and turnaround timeline—with clear estimates before you proceed.
+                </p>
+            </div>
+            <div style="display: flex; justify-content: flex-end; gap: 0.75rem; flex-wrap: wrap;">
+                <a href="{% url 'content:pricing' %}" class="btn btn-teal btn-lg">View Pricing &rarr;</a>
+            </div>
         </div>
+    </div>
+</section>
 
-        <div class="faq-list">
-            <div class="faq-item">
-                <button class="faq-question" type="button" aria-expanded="false">
-                    <span>How do I submit an assignment on AssignmentPortal?</span>
-                    <span class="faq-icon" aria-hidden="true">+</span>
-                </button>
-                <div class="faq-answer" hidden>
-                    <p>Start by registering or logging into your customer account, then navigate to the Assignment Orders page to share your topic, guidelines, and deadline.</p>
-                </div>
+<!-- 7. 2-Column Split FAQ Accordion -->
+<section class="section" id="faqs">
+    <div class="container">
+        <div class="faq-split">
+            <div class="faq-split-intro">
+                <span class="section-kicker">FAQs Preview</span>
+                <h2>Frequently Asked Questions</h2>
+                <p>Quick answers about submitting assignments, managing your account, and pricing.</p>
+                <a href="{% url 'contact:index' %}" class="btn btn-outline btn-sm">Ask a Question &rarr;</a>
             </div>
 
-            <div class="faq-item">
-                <button class="faq-question" type="button" aria-expanded="false">
-                    <span>Do I need an account before requesting a service?</span>
-                    <span class="faq-icon" aria-hidden="true">+</span>
-                </button>
-                <div class="faq-answer" hidden>
-                    <p>Yes. Creating a customer account keeps your assignment requests, contact details, and order updates securely organized in one place.</p>
+            <div class="faq-list">
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>How do I submit an assignment on AssignmentPortal?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-answer" hidden>
+                        <p>Register or sign in to your customer account, then open Assignment Orders to provide your topic, guidelines, and target deadline.</p>
+                    </div>
                 </div>
-            </div>
 
-            <div class="faq-item">
-                <button class="faq-question" type="button" aria-expanded="false">
-                    <span>What types of assignments and projects are supported?</span>
-                    <span class="faq-icon" aria-hidden="true">+</span>
-                </button>
-                <div class="faq-answer" hidden>
-                    <p>We support written assignments, academic research, software and programming projects, technical documentation, and structured academic guidance.</p>
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>Do I need an account before requesting a service?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-answer" hidden>
+                        <p>Yes. Having a customer account keeps your personal details, assignment requests, and status updates securely organized.</p>
+                    </div>
                 </div>
-            </div>
 
-            <div class="faq-item">
-                <button class="faq-question" type="button" aria-expanded="false">
-                    <span>How is pricing determined for an assignment request?</span>
-                    <span class="faq-icon" aria-hidden="true">+</span>
-                </button>
-                <div class="faq-answer" hidden>
-                    <p>Pricing depends on the service category, task complexity, length or scope, and requested turnaround time. Visit our Pricing page for an overview.</p>
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>What types of assignments and projects are supported?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-answer" hidden>
+                        <p>We support written assignments, academic research, software and programming projects, technical documentation, and academic guidance.</p>
+                    </div>
                 </div>
-            </div>
 
-            <div class="faq-item">
-                <button class="faq-question" type="button" aria-expanded="false">
-                    <span>How can I contact the team if I have a question before ordering?</span>
-                    <span class="faq-icon" aria-hidden="true">+</span>
-                </button>
-                <div class="faq-answer" hidden>
-                    <p>You can reach out anytime through our Contact page, and our support team will assist you with your enquiry.</p>
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>How is pricing determined for a request?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-answer" hidden>
+                        <p>Pricing is based on service category, complexity, deliverable scope, and requested turnaround time. Visit our Pricing page for details.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item">
+                    <button class="faq-question" type="button" aria-expanded="false">
+                        <span>How can I contact support before placing an order?</span>
+                        <span class="faq-icon" aria-hidden="true">+</span>
+                    </button>
+                    <div class="faq-answer" hidden>
+                        <p>Visit the Contact page anytime to view support channels and reach out to our team.</p>
+                    </div>
                 </div>
             </div>
         </div>
@@ -265,14 +367,14 @@
 </section>
 
 <!-- 8. Contact CTA -->
-<section class="section">
+<section class="section section-white">
     <div class="container">
         <div class="cta-banner">
-            <h2>Have Questions About Your Assignment?</h2>
-            <p>Our support team is ready to help you choose the right service or clarify your submission requirements.</p>
+            <h2>Ready to Organize Your Next Assignment?</h2>
+            <p>Create your free customer account or speak with our support team to get started today.</p>
             <div class="cta-banner-actions">
                 <a href="{% url 'contact:index' %}" class="btn btn-teal btn-lg">Contact Us</a>
-                <a href="{% url 'customer:register' %}" class="btn btn-light-outline btn-lg">Register Now</a>
+                <a href="{% url 'customer:register' %}" class="btn btn-light-outline btn-lg">Create Free Account</a>
             </div>
         </div>
     </div>
