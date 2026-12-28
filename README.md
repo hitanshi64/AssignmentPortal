@@ -1,85 +1,121 @@
-# AssignmentPortal (Week 1 Foundation)
+# AssignmentPortal
 
-A modular Django web application for managing academic and technical assignment services, customer accounts, assignment orders, payments, contact enquiries, and a custom web admin dashboard.
+A modular Django web application for academic and technical assignment services, with a public website, customer accounts and a staff-only admin dashboard.
 
-## Features Planned
+## Progress
 
-- **Public Website (`content`)**: Responsive homepage, services overview, About Us, and navigation.
-- **Customer Accounts (`customer`)**: Secure registration, login, logout, and profile management using Django authentication and PBKDF2 password hashing.
-- **Assignment Orders (`orders`)**: Independent order submission, file uploads, and status tracking.
-- **Web Admin Dashboard (`dashboard`)**: Custom administrative interface (separate from Django Admin) to manage Customers, Assignment Orders, Payments, Contact Enquiries, Services, and Pricing.
-- **Payments (`payments`)**: Dedicated module for future payment gateway integration and invoicing.
-- **Contact Enquiries (`contact`)**: Customer enquiry submission and support management.
+### Week 1: Project Setup
+- Django project with six apps: content, customer, orders, dashboard, payments and contact
+- Template, static and media configuration
+- Customer registration, login, logout and profile
+
+### Week 2: Layout and Home Page
+- Shared header, navigation and footer using template includes
+- Redesigned home page and new pricing page
+- Redesigned customer and dashboard screens
+- Admin dashboard restricted to staff users
+- Fixed unsafe redirect after login
+
+### Planned
+- Assignment order submission, file uploads and status tracking
+- Payment handling and invoicing
+- Contact enquiry submission and storage
+- Live data and management tools in the admin dashboard
 
 ## Technology Stack
 
-- **Backend**: Python 3.13, Django 6.1
-- **Frontend**: HTML5, CSS3, JavaScript
-- **Database**: SQLite (local development)
-- **Configuration**: `python-dotenv` (`.env` / `.env.example`)
-- **Version Control**: Git & GitHub
+- **Backend:** Python 3.13, Django 6.1
+- **Frontend:** HTML5, CSS3, JavaScript
+- **Database:** SQLite (local development)
+- **Configuration:** python-dotenv
 
-## Installation & Local Setup
+## Installation
 
-### 1. Clone the Repository
+### 1. Clone the repository
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/hitanshi64/AssignmentPortal.git
 cd AssignmentPortal
 ```
 
-### 2. Create & Activate Virtual Environment
-**Windows (PowerShell):**
+### 2. Create and activate a virtual environment
+Windows (PowerShell):
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-**macOS / Linux:**
+macOS / Linux:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3. Install Dependencies
+### 3. Install dependencies
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Configure Environment Variables
-Copy `.env.example` to `.env` and set your local values:
+### 4. Configure environment variables
+Copy the sample file, then set your own values in `.env`:
 ```bash
 cp .env.example .env
 ```
 
-### 5. Run Migrations
+| Variable | Purpose |
+|---|---|
+| `SECRET_KEY` | Django secret key |
+| `DEBUG` | `True` for local development |
+| `ALLOWED_HOSTS` | Comma-separated list of host names |
+
+### 5. Apply migrations
 ```bash
-python manage.py makemigrations
 python manage.py migrate
 ```
 
-### 6. Start the Development Server
+### 6. Create an admin user
+```bash
+python manage.py createsuperuser
+```
+
+### 7. Start the development server
 ```bash
 python manage.py runserver
 ```
-Visit `http://127.0.0.1:8000/` in your browser.
+Open `http://127.0.0.1:8000/` in your browser.
+
+## Pages
+
+| URL | Page |
+|---|---|
+| `/` | Home |
+| `/services/` | Services |
+| `/pricing/` | Pricing |
+| `/about/` | About Us |
+| `/contact/` | Contact |
+| `/orders/` | Assignment orders (placeholder) |
+| `/payments/` | Payments (placeholder) |
+| `/customer/register/` | Customer registration |
+| `/customer/login/` | Customer login |
+| `/customer/profile/` | Customer profile (login required) |
+| `/dashboard/` | Admin dashboard (staff only) |
+| `/admin/` | Django admin |
 
 ## Project Structure
 
 ```text
 AssignmentPortal/
-├── config/                 # Django project settings, root URLs, ASGI/WSGI
-├── content/                # Public website app
-├── customer/               # Customer accounts & authentication app
-├── orders/                 # Assignment orders app
-├── dashboard/              # Custom Web Admin Dashboard app
-├── payments/               # Payment management app
-├── contact/                # Contact enquiries app
-├── templates/              # Project-level HTML templates (base.html & app folders)
-├── static/                 # Static CSS, JavaScript, and images
-├── media/                  # User-uploaded media files (gitignored)
-├── .env.example            # Sample environment configuration
-├── .gitignore              # Git exclusion rules
-├── manage.py               # Django management script
-├── README.md               # Project documentation
-└── requirements.txt        # Python dependencies
+├── config/            # Settings, root URLs, ASGI/WSGI
+├── content/           # Public website
+├── customer/          # Customer accounts and authentication
+├── orders/            # Assignment orders
+├── dashboard/         # Custom admin dashboard
+├── payments/          # Payments
+├── contact/           # Contact enquiries
+├── templates/         # HTML templates
+│   └── includes/      # Header, navbar, footer and other shared parts
+├── static/            # CSS, JavaScript and images
+├── media/             # User uploads (not committed)
+├── .env.example       # Sample environment configuration
+├── manage.py
+└── requirements.txt
 ```
