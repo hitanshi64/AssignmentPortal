@@ -1,0 +1,10 @@
+{% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+            <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}" data-autohide="true" role="status">
+                <span>{{ message }}</span>
+                <button type="button" class="alert-close" aria-label="Dismiss notification">&times;</button>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}

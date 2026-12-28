@@ -1,23 +1,32 @@
-{% extends 'base.html' %}
+{% extends 'dashboard_base.html' %}
 
-{% block title %}Payments | AssignmentPortal{% endblock %}
+{% block title %}Payments &amp; Invoices | AssignmentPortal{% endblock %}
+{% block topbar_title %}Payments &amp; Invoices{% endblock %}
+
+{% block sidebar %}
+    {% include 'includes/customer_sidebar.html' %}
+{% endblock %}
 
 {% block content %}
-<section class="section">
-    <div class="container">
-        <div class="section-header">
-            <h2>Payment Management</h2>
-            <p>Dedicated payments module prepared for future payment gateway integration.</p>
-        </div>
+<div class="welcome-banner">
+    <div>
+        <h1>Payments &amp; Invoices</h1>
+        <p>Dedicated payments module prepared for secure checkout, transaction history, and invoice downloads.</p>
+    </div>
+    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <a href="{% url 'content:pricing' %}" class="btn btn-outline btn-sm">Pricing Overview</a>
+        <a href="{% url 'orders:index' %}" class="btn btn-teal btn-sm">Assignment Orders</a>
+    </div>
+</div>
 
-        <div class="card" style="max-width: 760px; margin: 0 auto; text-align: center;">
-            <div class="card-icon" style="margin: 0 auto 1rem;">PM</div>
-            <h3>Payment Gateway Integration Planned</h3>
-            <p style="margin-bottom: 1.5rem;">
-                In upcoming phases, this module will support secure checkout, transaction records, and invoice generation.
-            </p>
-            <a href="{% url 'content:home' %}" class="btn btn-outline">Return Home</a>
-        </div>
+<section class="panel-card">
+    <div class="panel-header">
+        <h2>Transaction History</h2>
+        <span class="badge badge-navy">Payments Module</span>
+    </div>
+    <div class="panel-body">
+        {% url 'content:home' as home_url %}
+        {% include 'includes/empty_state.html' with icon="PM" title="Payment gateway integration planned" description="In upcoming phases, this workspace will display completed payments, pending invoices, and downloadable receipts." action_url=home_url action_label="Back to Public Website" %}
     </div>
 </section>
 {% endblock %}

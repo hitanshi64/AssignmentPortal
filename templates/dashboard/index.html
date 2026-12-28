@@ -1,24 +1,100 @@
-{% extends 'base.html' %}
+{% extends 'dashboard_base.html' %}
 
-{% block title %}Web Admin Dashboard | AssignmentPortal{% endblock %}
+{% block title %}Admin Dashboard | AssignmentPortal{% endblock %}
+{% block topbar_title %}Admin Dashboard{% endblock %}
+
+{% block sidebar %}
+    {% include 'includes/admin_sidebar.html' %}
+{% endblock %}
 
 {% block content %}
-<section class="section">
-    <div class="container">
-        <div class="section-header">
-            <h2>Web Admin Dashboard</h2>
-            <p>Custom administrative portal (separate from Django's built-in admin) for managing platform operations.</p>
-        </div>
+<div class="welcome-banner">
+    <div>
+        <h1>Platform Operations Console</h1>
+        <p>Custom Web Admin Dashboard (separate from Django Admin) for managing core AssignmentPortal modules.</p>
+    </div>
+    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <a href="/admin/" class="btn btn-outline btn-sm">Django Admin</a>
+        <a href="{% url 'content:home' %}" class="btn btn-teal btn-sm">View Public Site</a>
+    </div>
+</div>
 
-        <div class="grid-3">
-            {% for module in modules %}
-                <article class="card">
-                    <div class="card-icon">{{ forloop.counter }}</div>
-                    <h3>{{ module.title }}</h3>
-                    <p>{{ module.description }}</p>
-                </article>
-            {% endfor %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Configured Modules</div>
+        <div class="stat-value">{{ modules|length }}</div>
+        <div class="stat-meta">Registered operational areas</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Portal Status</div>
+        <div class="stat-value"><span class="badge badge-success">Online</span></div>
+        <div class="stat-meta">Week 1 &amp; 2 foundation active</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Customer Auth</div>
+        <div class="stat-value"><span class="badge badge-teal">Active</span></div>
+        <div class="stat-meta">Django PBKDF2 hashing</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Public Website</div>
+        <div class="stat-value"><span class="badge badge-navy">Live</span></div>
+        <div class="stat-meta">Home, Services, Pricing, Contact</div>
+    </div>
+</div>
+
+<section class="panel-card">
+    <div class="panel-header">
+        <h2>Management Modules</h2>
+        <div class="table-toolbar">
+            <input type="search" class="form-control table-search" placeholder="Search modules..." data-table-search="#admin-modules-table" aria-label="Search admin modules">
         </div>
     </div>
+
+    <div class="saas-table-wrap">
+        <table id="admin-modules-table" class="saas-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Module</th>
+                    <th>Responsibility</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for module in modules %}
+                    <tr>
+                        <td>{{ forloop.counter }}</td>
+                        <td><strong>{{ module.title }}</strong></td>
+                        <td>{{ module.description }}</td>
+                        <td><span class="badge badge-teal">Planned / Ready</span></td>
+                        <td>
+                            {% if module.title == 'Assignment Orders' %}
+                                <a href="{% url 'orders:index' %}" class="btn btn-outline btn-sm">Open</a>
+                            {% elif module.title == 'Payments' %}
+                                <a href="{% url 'payments:index' %}" class="btn btn-outline btn-sm">Open</a>
+                            {% elif module.title == 'Contact Enquiries' %}
+                                <a href="{% url 'contact:index' %}" class="btn btn-outline btn-sm">Open</a>
+                            {% elif module.title == 'Services' %}
+                                <a href="{% url 'content:services' %}" class="btn btn-outline btn-sm">Open</a>
+                            {% elif module.title == 'Pricing' %}
+                                <a href="{% url 'content:pricing' %}" class="btn btn-outline btn-sm">Open</a>
+                            {% else %}
+                                <a href="/admin/" class="btn btn-outline btn-sm">Manage</a>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="5">
+                            {% include 'includes/empty_state.html' with icon="AD" title="No modules configured" description="Admin modules will appear here once registered." %}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    {% include 'includes/pagination.html' with summary="Showing all configured admin modules" %}
 </section>
 {% endblock %}

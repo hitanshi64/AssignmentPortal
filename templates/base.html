@@ -8,17 +8,13 @@
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
-<body>
+<body class="public-body">
     {% include 'includes/header.html' %}
 
-    <main>
+    <main class="public-main">
         {% if messages %}
-            <div class="container messages-container">
-                {% for message in messages %}
-                    <div class="alert {% if message.tags %}alert-{{ message.tags }}{% endif %}" data-autohide="true">
-                        {{ message }}
-                    </div>
-                {% endfor %}
+            <div class="container">
+                {% include 'includes/alerts.html' %}
             </div>
         {% endif %}
 

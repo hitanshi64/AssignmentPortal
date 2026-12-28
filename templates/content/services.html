@@ -6,26 +6,47 @@
 <section class="section">
     <div class="container">
         <div class="section-header">
-            <h2>Our Academic &amp; Technical Services</h2>
-            <p>Explore the assignment categories supported across our platform.</p>
+            <span class="section-tag">Academic &amp; Technical Catalog</span>
+            <h2>Services Built for Every Academic Stage</h2>
+            <p>Explore our structured support categories across coursework, software projects, research, and documentation.</p>
         </div>
 
         <div class="grid-3">
-            <article class="card">
-                <div class="card-icon">CS</div>
-                <h3>Software &amp; Web Projects</h3>
-                <p>Full-stack web apps, Python/Django assignments, database design, and algorithm implementations.</p>
+            <article class="card service-card">
+                <div class="card-icon">AW</div>
+                <h3>Assignment Writing Support</h3>
+                <p>Structured essays, reports, and coursework aligned with your academic rubric and formatting style.</p>
             </article>
-            <article class="card">
+            <article class="card service-card">
+                <div class="card-icon">PA</div>
+                <h3>Project Assistance</h3>
+                <p>Guidance for semester projects, prototypes, system architecture, and milestone deliverables.</p>
+            </article>
+            <article class="card service-card">
                 <div class="card-icon">RS</div>
-                <h3>Research &amp; Case Studies</h3>
-                <p>Structured case analyses, business reports, and peer-reviewed academic research papers.</p>
+                <h3>Research Support</h3>
+                <p>Literature reviews, citation formatting (APA, MLA, IEEE, Harvard), and structured research outlines.</p>
             </article>
-            <article class="card">
+            <article class="card service-card">
                 <div class="card-icon">PR</div>
-                <h3>Presentations &amp; Documentation</h3>
-                <p>Clear slide decks, technical documentation, UML diagrams, and project synopses.</p>
+                <h3>Programming Assistance</h3>
+                <p>Clean, documented code support across Python, Django, Java, JavaScript, SQL, and algorithms.</p>
             </article>
+            <article class="card service-card">
+                <div class="card-icon">DS</div>
+                <h3>Documentation Support</h3>
+                <p>Technical documentation, UML diagrams, project synopses, and clear user guides.</p>
+            </article>
+            <article class="card service-card">
+                <div class="card-icon">AG</div>
+                <h3>Academic Guidance</h3>
+                <p>Concept walkthroughs, outline feedback, and structured review sessions to clarify complex topics.</p>
+            </article>
+        </div>
+
+        <div class="section-cta-row">
+            <a href="{% url 'orders:index' %}" class="btn btn-teal">Submit Your Assignment</a>
+            <a href="{% url 'content:pricing' %}" class="btn btn-outline">View Pricing</a>
         </div>
     </div>
 </section>

@@ -1,23 +1,62 @@
-{% extends 'base.html' %}
+{% extends 'dashboard_base.html' %}
 
 {% block title %}Assignment Orders | AssignmentPortal{% endblock %}
+{% block topbar_title %}Assignment Orders{% endblock %}
+
+{% block sidebar %}
+    {% include 'includes/customer_sidebar.html' %}
+{% endblock %}
 
 {% block content %}
-<section class="section">
-    <div class="container">
-        <div class="section-header">
-            <h2>Assignment Orders</h2>
-            <p>Independent assignment order management module ready for Week 2 implementation.</p>
-        </div>
+<div class="welcome-banner">
+    <div>
+        <h1>Assignment Orders</h1>
+        <p>Submit new assignment requests, upload instructions, and track delivery milestones.</p>
+    </div>
+    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <a href="{% url 'content:services' %}" class="btn btn-outline btn-sm">Browse Services</a>
+        <a href="{% url 'content:pricing' %}" class="btn btn-teal btn-sm">View Pricing</a>
+    </div>
+</div>
 
-        <div class="card" style="max-width: 760px; margin: 0 auto; text-align: center;">
-            <div class="card-icon" style="margin: 0 auto 1rem;">OR</div>
-            <h3>Order Management Foundation Ready</h3>
-            <p style="margin-bottom: 1.5rem;">
-                This module will handle new assignment submissions, file uploads, deadlines, and order status tracking.
-            </p>
-            <a href="{% url 'content:home' %}" class="btn btn-outline">Return Home</a>
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Order Module</div>
+        <div class="stat-value"><span class="badge badge-teal">Ready</span></div>
+        <div class="stat-meta">Independent orders app active</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Submission Workflow</div>
+        <div class="stat-value" style="font-size: 1.05rem;">Next Phase</div>
+        <div class="stat-meta">Form &amp; file uploads planned</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Customer Account</div>
+        <div class="stat-value" style="font-size: 1.05rem;">
+            {% if user.is_authenticated %}Signed In{% else %}Guest{% endif %}
         </div>
+        <div class="stat-meta">Required for order tracking</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Support</div>
+        <div class="stat-value" style="font-size: 1.05rem;">Available</div>
+        <div class="stat-meta">Contact team anytime</div>
+    </div>
+</div>
+
+<section class="panel-card">
+    <div class="panel-header">
+        <h2>Order Queue</h2>
+        <span class="badge badge-navy">Orders Module</span>
+    </div>
+    <div class="panel-body">
+        {% if user.is_authenticated %}
+            {% url 'customer:profile' as profile_url %}
+            {% include 'includes/empty_state.html' with icon="OR" title="No assignment orders yet" description="Full assignment submission, file attachments, and status tracking will be enabled in the upcoming phase." action_url=profile_url action_label="Return to Dashboard" %}
+        {% else %}
+            {% url 'customer:register' as register_url %}
+            {% include 'includes/empty_state.html' with icon="OR" title="Create an account to submit assignments" description="Register or sign in to submit assignment details and track your orders in one organized portal." action_url=register_url action_label="Register Free Account" %}
+        {% endif %}
     </div>
 </section>
 {% endblock %}

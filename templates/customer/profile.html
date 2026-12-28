@@ -1,36 +1,97 @@
-{% extends 'base.html' %}
+{% extends 'dashboard_base.html' %}
 
-{% block title %}My Account | AssignmentPortal{% endblock %}
+{% block title %}Customer Dashboard | AssignmentPortal{% endblock %}
+{% block topbar_title %}Customer Dashboard{% endblock %}
+
+{% block sidebar %}
+    {% include 'includes/customer_sidebar.html' %}
+{% endblock %}
 
 {% block content %}
-<section class="section">
-    <div class="container">
-        <div class="card" style="max-width: 680px; margin: 0 auto;">
-            <h2 style="margin-bottom: 0.5rem;">Customer Account Profile</h2>
-            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
-                Your registered account details.
-            </p>
+<div class="welcome-banner">
+    <div>
+        <h1>Welcome, {{ profile.full_name|default:user.get_full_name|default:user.username }}</h1>
+        <p>Manage your customer profile, assignment requests, and payment overview from one workspace.</p>
+    </div>
+    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <a href="{% url 'orders:index' %}" class="btn btn-teal btn-sm">Submit Assignment</a>
+        <a href="{% url 'contact:index' %}" class="btn btn-outline btn-sm">Contact Support</a>
+    </div>
+</div>
 
-            <div style="display: grid; gap: 1rem; border-top: 1px solid var(--border-color); padding-top: 1.25rem;">
-                <div>
-                    <strong>Full Name:</strong>
-                    <span>{{ profile.full_name|default:user.get_full_name|default:user.username }}</span>
-                </div>
-                <div>
-                    <strong>Email:</strong>
-                    <span>{{ user.email }}</span>
-                </div>
-                <div>
-                    <strong>Contact Number:</strong>
-                    <span>{{ profile.contact_number|default:"Not provided" }}</span>
-                </div>
-            </div>
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-label">Account Status</div>
+        <div class="stat-value"><span class="badge badge-success">Active</span></div>
+        <div class="stat-meta">Verified customer session</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Registered Email</div>
+        <div class="stat-value" style="font-size: 1rem;">{{ user.email|default:user.username }}</div>
+        <div class="stat-meta">Primary login &amp; updates</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Contact Number</div>
+        <div class="stat-value" style="font-size: 1.1rem;">{{ profile.contact_number|default:"Not provided" }}</div>
+        <div class="stat-meta">Support &amp; order alerts</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Member Since</div>
+        <div class="stat-value" style="font-size: 1.1rem;">{{ user.date_joined|date:"M d, Y" }}</div>
+        <div class="stat-meta">AssignmentPortal account</div>
+    </div>
+</div>
 
-            <div style="margin-top: 2rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-                <a href="{% url 'orders:index' %}" class="btn btn-primary">Go to Orders</a>
-                <a href="{% url 'content:home' %}" class="btn btn-outline">Back to Home</a>
-            </div>
+<div class="grid-2">
+    <section class="panel-card">
+        <div class="panel-header">
+            <h2>Account Details</h2>
+            <span class="badge badge-navy">Customer Profile</span>
         </div>
+        <div class="saas-table-wrap">
+            <table class="saas-table">
+                <tbody>
+                    <tr>
+                        <th>Full Name</th>
+                        <td>{{ profile.full_name|default:user.get_full_name|default:user.username }}</td>
+                    </tr>
+                    <tr>
+                        <th>Email Address</th>
+                        <td>{{ user.email|default:user.username }}</td>
+                    </tr>
+                    <tr>
+                        <th>Contact Number</th>
+                        <td>{{ profile.contact_number|default:"Not provided" }}</td>
+                    </tr>
+                    <tr>
+                        <th>Account Role</th>
+                        <td><span class="badge badge-teal">Customer</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="panel-card">
+        <div class="panel-header">
+            <h2>Recent Assignment Orders</h2>
+            <a href="{% url 'orders:index' %}" class="btn btn-outline btn-sm">Open Orders</a>
+        </div>
+        <div class="panel-body">
+            {% url 'orders:index' as orders_url %}
+            {% include 'includes/empty_state.html' with icon="OR" title="No assignments submitted yet" description="Your submitted assignment orders, status badges, and deadlines will appear here." action_url=orders_url action_label="Go to Assignment Orders" %}
+        </div>
+    </section>
+</div>
+
+<section class="panel-card">
+    <div class="panel-header">
+        <h2>Payments &amp; Invoices</h2>
+        <a href="{% url 'payments:index' %}" class="btn btn-outline btn-sm">View Payments</a>
+    </div>
+    <div class="panel-body">
+        {% url 'payments:index' as payments_url %}
+        {% include 'includes/empty_state.html' with icon="PM" title="No payment transactions yet" description="Invoices and payment confirmations for your assignment orders will be listed here." action_url=payments_url action_label="Open Payments Module" %}
     </div>
 </section>
 {% endblock %}

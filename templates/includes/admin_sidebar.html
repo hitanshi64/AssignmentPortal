@@ -1,0 +1,52 @@
+<aside id="app-sidebar" class="sidebar" aria-label="Admin Navigation">
+    <div class="sidebar-header">
+        <a href="{% url 'dashboard:index' %}" class="sidebar-brand">
+            <span class="brand-badge">AP</span>
+            <span class="brand-text">
+                <strong>AssignmentPortal</strong>
+                <small>Admin Console</small>
+            </span>
+        </a>
+    </div>
+
+    <nav class="sidebar-nav">
+        <span class="sidebar-section-label">Administration</span>
+        <a href="{% url 'dashboard:index' %}" class="sidebar-link {% if request.resolver_match.app_name == 'dashboard' %}active{% endif %}">
+            <span class="sidebar-icon">OV</span>
+            <span>Overview</span>
+        </a>
+        <a href="{% url 'orders:index' %}" class="sidebar-link">
+            <span class="sidebar-icon">OR</span>
+            <span>Assignment Orders</span>
+        </a>
+        <a href="{% url 'payments:index' %}" class="sidebar-link">
+            <span class="sidebar-icon">PM</span>
+            <span>Payments</span>
+        </a>
+        <a href="{% url 'contact:index' %}" class="sidebar-link">
+            <span class="sidebar-icon">EQ</span>
+            <span>Contact Enquiries</span>
+        </a>
+
+        <span class="sidebar-section-label">Platform</span>
+        <a href="{% url 'content:services' %}" class="sidebar-link">
+            <span class="sidebar-icon">SV</span>
+            <span>Services Catalog</span>
+        </a>
+        <a href="{% url 'content:pricing' %}" class="sidebar-link">
+            <span class="sidebar-icon">PR</span>
+            <span>Pricing Tiers</span>
+        </a>
+        <a href="/admin/" class="sidebar-link">
+            <span class="sidebar-icon">DJ</span>
+            <span>Django Admin</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer">
+        <a href="{% url 'content:home' %}" class="sidebar-link">
+            <span class="sidebar-icon">&larr;</span>
+            <span>Public Website</span>
+        </a>
+    </div>
+</aside>

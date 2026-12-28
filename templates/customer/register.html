@@ -3,37 +3,62 @@
 {% block title %}Register | AssignmentPortal{% endblock %}
 
 {% block content %}
-<div class="container">
-    <div class="auth-wrapper card">
-        <h2 style="margin-bottom: 0.4rem;">Create Customer Account</h2>
-        <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">
-            Register to manage your assignments and track order progress.
-        </p>
-
-        <form method="post" novalidate>
-            {% csrf_token %}
-            {% if form.non_field_errors %}
-                <div class="alert alert-error">{{ form.non_field_errors }}</div>
-            {% endif %}
-
-            {% for field in form %}
-                <div class="form-group">
-                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-                    {{ field }}
-                    {% if field.errors %}
-                        <div class="form-error">{{ field.errors|striptags }}</div>
-                    {% endif %}
+<section class="auth-section">
+    <div class="container">
+        <div class="auth-split">
+            <div class="auth-brand-panel">
+                <div>
+                    <span class="hero-pill">Get Started Free</span>
+                    <h2>Create Your AssignmentPortal Account</h2>
+                    <p>Set up your customer profile in seconds to submit assignments and monitor every milestone.</p>
+                    <ul class="auth-feature-list">
+                        <li><span class="auth-feature-dot"></span><span>Centralized assignment submissions</span></li>
+                        <li><span class="auth-feature-dot"></span><span>Transparent status &amp; payment history</span></li>
+                        <li><span class="auth-feature-dot"></span><span>Dedicated academic &amp; technical support</span></li>
+                    </ul>
                 </div>
-            {% endfor %}
+                <div style="font-size: 0.82rem; color: #94A3B8;">
+                    Your password is securely hashed and never stored in plain text.
+                </div>
+            </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">
-                Create Account
-            </button>
-        </form>
+            <div class="auth-form-panel">
+                <div class="auth-form-header">
+                    <h1>Create Account</h1>
+                    <p>Fill in your details below to register.</p>
+                </div>
 
-        <p style="margin-top: 1.25rem; text-align: center; font-size: 0.92rem; color: var(--text-muted);">
-            Already have an account? <a href="{% url 'customer:login' %}" style="color: var(--primary); font-weight: 600;">Login here</a>
-        </p>
+                <form method="post" novalidate>
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-error">{{ form.non_field_errors }}</div>
+                    {% endif %}
+
+                    {% for field in form %}
+                        <div class="form-group">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            <div class="input-wrapper">
+                                {{ field }}
+                                {% if field.field.widget.input_type == 'password' %}
+                                    <button type="button" class="password-toggle-btn" aria-label="Show password">Show</button>
+                                {% endif %}
+                            </div>
+                            {% if field.errors %}
+                                <div class="form-error">{{ field.errors|striptags }}</div>
+                            {% endif %}
+                        </div>
+                    {% endfor %}
+
+                    <button type="submit" class="btn btn-teal" style="width: 100%; margin-top: 0.5rem;">
+                        Create Customer Account
+                    </button>
+                </form>
+
+                <p class="auth-footer-link">
+                    Already have an account? <a href="{% url 'customer:login' %}">Sign in here</a>
+                </p>
+            </div>
+        </div>
     </div>
-</div>
+</section>
 {% endblock %}
