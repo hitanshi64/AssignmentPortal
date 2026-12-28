@@ -1,7 +1,7 @@
 from django.contrib.admin.views.decorators import staff_member_required
 from django.shortcuts import render
 
-
+@staff_member_required
 def dashboard_home_view(request):
     """Render the custom Web Admin Dashboard landing page (separate from Django admin)."""
     modules = [
