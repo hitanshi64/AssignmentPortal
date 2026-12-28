@@ -14,3 +14,8 @@ def services_view(request):
 def about_view(request):
     """Render the public About Us page."""
     return render(request, 'content/about.html')
+
+
+def pricing_view(request):
+    """Render the pricing overview page."""
+    return render(request, 'content/pricing.html')

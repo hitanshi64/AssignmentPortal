@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Mobile navigation toggle
     const navToggle = document.getElementById('nav-toggle');
     const navMenu = document.getElementById('nav-menu');
 
@@ -9,6 +10,26 @@ document.addEventListener('DOMContentLoaded', () => {
             navToggle.setAttribute('aria-expanded', String(isExpanded));
         });
     }
+
+    // FAQ accordion interaction
+    const faqButtons = document.querySelectorAll('.faq-question');
+    faqButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const item = button.closest('.faq-item');
+            const answer = item.querySelector('.faq-answer');
+            const icon = button.querySelector('.faq-icon');
+            const isExpanded = button.getAttribute('aria-expanded') === 'true';
+
+            button.setAttribute('aria-expanded', String(!isExpanded));
+            item.classList.toggle('open', !isExpanded);
+            if (answer) {
+                answer.hidden = isExpanded;
+            }
+            if (icon) {
+                icon.textContent = isExpanded ? '+' : '−';
+            }
+        });
+    });
 
     // Auto-dismiss flash messages after 5 seconds
     const alerts = document.querySelectorAll('.alert[data-autohide="true"]');
